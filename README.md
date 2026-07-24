@@ -1,7 +1,5 @@
 # llama-latent-bridge
 
-(almost entirely AI generated)
-
 Research project exploring latent communication between local LLM agents through hidden state extraction, latent space analysis and future latent transfer using llama.cpp, GGUF models and PyTorch.
 
 ---
@@ -375,4 +373,4 @@ The objective is to measure, experiment and document results.
 
 MIT License
 
-
+(almost entirely AI generated)
