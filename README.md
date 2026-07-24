@@ -167,20 +167,20 @@ The final objective is direct latent communication between agents.
                   ↓
       Latent Representation B
           (latent input B)
-                  |
+                  |                  
+                  ↓
       +-----------+-----------+
       |                       |
       ↓                       ↓
 Inject as latent       Convert to text
 tokens/embeddings          summary
       |                       |
+      |                       ↓ 
+      |                  Detokenizer
+      |                       |
       ↓                       ↓
-   Agent B                Detokenizer
-llama.cpp GGUF                 |
-                               ↓
-                          Text output
-
-
+   Agent C               Text output
+      
 The text summary path is intended as a validation and debugging interface.
 
 The primary long-term objective is direct latent injection.
