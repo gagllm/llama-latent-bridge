@@ -367,10 +367,10 @@ The effectiveness of latent communication between independent LLMs is an open re
 
 The objective is to measure, experiment and document results.
 
+Almost entirely AI generated
+
 ---
 
 # License
 
 MIT License
-
-(almost entirely AI generated)
