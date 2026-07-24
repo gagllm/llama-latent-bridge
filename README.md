@@ -136,51 +136,59 @@ Only the translation layer is trained.
 
 The final objective is direct latent communication between agents.
 
-              Human input
-                  |
-                  ↓
-              Text prompt
-                  |
-                  ↓
-              Tokenizer
-                  |
-                  ↓
-         +----------------+
-         |    Agent A     |
-         | llama.cpp GGUF |
-         +----------------+
-                  |
-                  ↓
-        Input Latent State A
-                  |
-                  ↓
-           Transformer
-                  |
-                  ↓
-      Final Hidden State A
-          (latent output A)
-                  |
-                  ↓
-      Latent Bridge Translator
-           (PyTorch)
-                  |
-                  ↓
-      Latent Representation B
-          (latent input B)
-                  |                  
-                  ↓
-      +-----------+-----------+
-      |                       |
-      ↓                       ↓
-Inject as latent       Convert to text
-tokens/embeddings          summary
-      |                       |
-      |                       ↓ 
-      |                  Detokenizer
-      |                       |
-      ↓                       ↓
-   Agent C               Text output
-      
+```text
+                 Human input
+                      │
+                      ▼
+                 Text prompt
+                      │
+                      ▼
+                  Tokenizer
+                      │
+                      ▼
+                  Token IDs
+                      │
+                      ▼
+              Embedding Layer
+                      │
+                      ▼
+        ┌─────────────────────────┐
+        │         Agent A         │
+        │     (llama.cpp GGUF)    │
+        └─────────────────────────┘
+                      │
+                      ▼
+             Input Latent State A
+                      │
+                      ▼
+                Transformer
+                      │
+                      ▼
+        Final Hidden State A
+        (latent output A)
+                      │
+                      ▼
+        Latent Bridge Translator
+              (PyTorch)
+                      │
+                      ▼
+        Latent Representation B
+        (latent input B)
+                      │
+          ┌───────────┴───────────┐
+          ▼                       ▼
+ Latent injection path       Text validation path
+          │                       │
+          ▼                       ▼
+    Transformer B            Text decoder
+          │                       │
+          ▼                       ▼
+    Agent B output          Detokenizer
+                                  │
+                                  ▼
+                             Text output
+
+```      
 The text summary path is intended as a validation and debugging interface.
 
 The primary long-term objective is direct latent injection.
@@ -281,7 +289,7 @@ This project does not aim to:
 
 # Planned Directory Structure
 
-
+```text
 llama-latent-bridge/
 
 ├── llama_cpp_patch/
@@ -303,7 +311,7 @@ llama-latent-bridge/
 │ └── architecture.md
 │
 └── tests/
-
+```
 
 ---
 
